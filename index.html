@@ -1,1 +1,44 @@
-hello there
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask me anything</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Ask me anything</h1>
+  <p>No login and no name needed.</p>
+  <form class="slip" id="form">
+    <textarea id="q" maxlength="300" required placeholder="Type your question" aria-label="Your question"></textarea>
+    <small id="count">0 / 300</small>
+    <button id="send">Send question</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const form = document.getElementById('form'), q = document.getElementById('q'),
+  send = document.getElementById('send'), status = document.getElementById('status'),
+  count = document.getElementById('count');
+q.oninput = () => count.textContent = q.value.length + ' / 300';
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (!q.value.trim()) return;
+  send.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/questions', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: q.value }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    form.reset(); q.oninput();
+    status.textContent = 'Question sent. You can ask another.';
+  } catch (err) {
+    status.textContent = err.message || 'Not sent. Check your connection and try again.';
+  }
+  send.disabled = false;
+};
+</script>
+</body>
+</html>

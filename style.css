@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap');
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding: 48px 20px; background: #2438d8; color: #fff;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+main { max-width: 480px; margin: 0 auto; }
+h1 { font-size: 2.6rem; line-height: 1; margin: 0 0 8px; }
+.slip { background: #fff; color: #14183a; border-radius: 4px 4px 22px 22px; padding: 18px; margin-top: 24px; }
+textarea, input { width: 100%; font: inherit; font-size: 1.1rem; color: #14183a; background: #eef0ff;
+  border: 0; border-radius: 10px; padding: 14px; }
+textarea { min-height: 150px; resize: vertical; }
+button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 999px;
+  padding: 13px 22px; background: #ffd23f; color: #14183a; margin-top: 12px; }
+.slip button { width: 100%; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 3px solid #ff7a59; outline-offset: 2px; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.15rem; margin: 0 0 10px; }
+.slip small { color: #5b6080; }
+.slip .del { width: auto; float: right; margin: 0; padding: 6px 14px; background: #eef0ff; }
+[hidden] { display: none !important; }

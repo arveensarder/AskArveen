@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your questions</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Your questions</h1>
+  <form class="slip" id="login">
+    <input id="pw" type="password" required placeholder="Password" aria-label="Password">
+    <button>Open inbox</button>
+  </form>
+  <button id="refresh" hidden>Refresh</button>
+  <p id="status" role="status"></p>
+  <div id="list"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let password = '';
+async function call(method, body) {
+  const r = await fetch('/api/questions', { method,
+    headers: { 'Content-Type': 'application/json', 'x-admin-password': encodeURIComponent(password) },
+    body: body && JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  n.textContent = text; n.className = cls || '';
+  return n;
+}
+async function load() {
+  $('status').textContent = 'Loading…';
+  try {
+    const { questions } = await call('GET');
+    $('login').hidden = true; $('refresh').hidden = false;
+    $('list').replaceChildren(...questions.map(item => {
+      const card = el('div', '', 'slip'), del = el('button', 'Delete', 'del');
+      del.onclick = async () => {
+        if (del.textContent === 'Delete') { del.textContent = 'Tap again to delete'; return; }
+        try { await call('DELETE', { id: item.id }); load(); }
+        catch (err) { $('status').textContent = err.message; }
+      };
+      card.append(el('p', item.text, 'text'), del, el('small', new Date(item.at).toLocaleString()));
+      return card;
+    }));
+    $('status').textContent = questions.length ? 'Total: ' + questions.length : 'No questions yet. Share your link.';
+  } catch (err) {
+    $('status').textContent = err.message || 'Could not load. Try again.';
+  }
+}
+$('login').onsubmit = e => { e.preventDefault(); password = $('pw').value; load(); };
+$('refresh').onclick = load;
+</script>
+</body>
+</html>
