@@ -29,6 +29,7 @@
   <form class="slip" id="form">
     <textarea id="q" maxlength="300" required placeholder="Type!!!" aria-label="Your question"></textarea>
     <small id="count">0 / 300</small>
+    <button type="button" id="random" style="background:#eef0ff">Give me a question</button>
     <button id="send">Send question</button>
   </form>
   <p id="status" role="status"></p>
@@ -38,6 +39,36 @@ const form = document.getElementById('form'), q = document.getElementById('q'),
   send = document.getElementById('send'), status = document.getElementById('status'),
   count = document.getElementById('count');
 q.oninput = () => count.textContent = q.value.length + ' / 300';
+const questions = [
+  "What will you major in?",
+  "What's your dream job?",
+  "Where do you want to travel most?",
+  "What's your favourite memory?",
+  "What makes you happy?",
+  "What's your biggest fear?",
+  "What's your hidden talent?",
+  "Are you a morning person or a night owl?",
+  "If you had one superpower, what would it be?",
+  "What's one thing people don't know about you?",
+  "What do you do when you're bored?",
+  "What's your favourite subject?",
+  "Which game do you like the most?",
+  "Tea or coffee?",
+  "Cats or dogs?",
+  "What are your goals for next year?",
+  "What is your biggest weakness",
+  "Who was your first crush?",
+  "What's your relationship status?",
+  "What do you wish you had started earlier?"
+];
+let last = -1;
+document.getElementById('random').onclick = () => {
+  let i;
+  do { i = Math.floor(Math.random() * questions.length); } while (i === last);
+  last = i;
+  q.value = questions[i];
+  q.oninput();
+};
 form.onsubmit = async e => {
   e.preventDefault();
   if (!q.value.trim()) return;
