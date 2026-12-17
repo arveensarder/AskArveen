@@ -33,6 +33,21 @@
     <button id="send">send question</button>
   </form>
   <p id="status" role="status"></p>
+  <div style="text-align: center;">
+    <button type="button" id="aboutBtn" aria-expanded="false" aria-controls="about">About AskArveen</button>
+  </div>
+  <section class="slip" id="about" hidden>
+    <h2>About Ask Arveen</h2>
+    <p>This is a simple platform where I collect questions anonymously.</p>
+    <p>No account is needed to submit a question, and your identity isn't displayed alongside your submission.</p>
+    <h3>How it works</h3>
+    <ul>
+      <li>Write your question.</li>
+      <li>Submit it anonymously.</li>
+      <li>That's it! Your question is sent to a special page that only I can access. (Well, maybe you can too if you're smart enough.)</li>
+    </ul>
+    <p>Thanks for stopping by and asking away!<br>— Arveen</p>
+  </section>
 </main>
 <script>
 const form = document.getElementById('form'), q = document.getElementById('q'),
@@ -71,6 +86,11 @@ const questions = [
   "Are you currently crushing on someone, or is your roster completely empty?",
   "Would you ever make the first move, or do you wait for them?"
 ];
+const aboutBtn = document.getElementById('aboutBtn'), about = document.getElementById('about');
+aboutBtn.onclick = () => {
+  about.hidden = !about.hidden;
+  aboutBtn.setAttribute('aria-expanded', !about.hidden);
+};
 let last = -1;
 document.getElementById('random').onclick = () => {
   let i;
